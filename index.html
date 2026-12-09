@@ -10,7 +10,7 @@
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
 a{color:inherit}
-nav{background:var(--sea);color:#fff;display:flex;flex-wrap:wrap;gap:6px 22px;align-items:center;padding:14px max(5vw,16px)}
+nav{background:#06142a;color:#fff;display:flex;flex-wrap:wrap;gap:6px 22px;align-items:center;padding:14px max(5vw,16px)}
 nav b{font:800 18px Archivo,sans-serif;margin-right:auto}
 nav a{color:#cfe0ec;text-decoration:none;font-weight:500;padding:6px 0}nav a:hover{color:#fff}
 .hero{background:var(--sea);color:#fff;padding:clamp(36px,6vw,80px) max(5vw,16px) clamp(44px,6vw,84px);display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:40px;align-items:center}
@@ -33,48 +33,33 @@ h2{font:800 clamp(24px,3vw,32px)/1.1 Archivo,sans-serif;margin:0 0 18px}
 .btn{display:inline-block;margin-top:12px;background:var(--acc);color:#1a0d08;font-weight:600;padding:10px 16px;border-radius:8px;text-decoration:none}
 footer{padding:28px max(5vw,16px);color:var(--muted);font-size:14px;text-align:center}
 @media(max-width:700px){.hero{grid-template-columns:minmax(0,1fr)}.map{justify-self:start;max-width:300px}.game{grid-template-columns:80px 1fr}}
+
+/* Akademik küre */
+.hero{position:relative;overflow:hidden;isolation:isolate;background:radial-gradient(120% 90% at 78% 45%,#0d2a48 0%,#07162a 50%,#040a15 100%)}
+.space{position:absolute;inset:0;width:100%;height:100%;z-index:-1;display:block}
+.eyebrow{font-size:13px!important;letter-spacing:.16em;text-transform:uppercase;color:#ff9a82!important;font-weight:600;margin-bottom:14px!important}
+.hero h1{padding-bottom:14px;border-bottom:2px solid rgba(255,107,74,.75);display:inline-block}
+.globe{margin:0;justify-self:end;width:100%;max-width:540px;text-align:center}
+.globe svg{width:100%;height:auto;display:block;cursor:grab;touch-action:pan-y}
+.globe svg:active{cursor:grabbing}
+.globe figcaption{margin-top:6px;font-size:13.5px;color:#cfe0ec;letter-spacing:.02em}
+.globe figcaption span{color:#8fa8bc;font-size:12px}
+.globe .dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:#ff6b4a;margin-right:6px;vertical-align:1px}
+@media(max-width:700px){.globe{justify-self:center;max-width:320px}}
 </style></head><body>
 <nav><b>Betul Yıldız</b><a href="#hakkimda">Hakkımda</a><a href="#ogrenim">Öğrenim</a><a href="#materyaller">Etkinlikler ve oyunlar</a><a href="#iletisim">İletişim</a></nav>
 <header class="hero">
+<canvas class="space" aria-hidden="true"></canvas>
 <div>
+<p class="eyebrow">Sosyal Bilgiler · Coğrafya Eğitimi</p>
 <h1>Betul Yıldız</h1>
 <p class="role">Sosyal Bilgiler Eğitimi doktora öğrencisi</p>
 <p>Anadolu Üniversitesi, Lisansüstü Eğitim Enstitüsü, Türkçe ve Sosyal Bilimler Eğitimi Anabilim Dalı</p>
 </div>
-<svg class="map" viewBox="0 0 400 320" role="img" aria-label="Açık kitabın üzerinde yükselen, kepli dünya küresi">
-<defs>
-<clipPath id="gc"><circle cx="200" cy="140" r="78"/></clipPath>
-<radialGradient id="glow" cx="50%" cy="45%" r="50%"><stop offset="0" stop-color="#2f7fb8" stop-opacity=".55"/><stop offset="1" stop-color="#2f7fb8" stop-opacity="0"/></radialGradient>
-<linearGradient id="sea" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5cc3ef"/><stop offset="1" stop-color="#1f78b4"/></linearGradient>
-</defs>
-<circle cx="200" cy="150" r="150" fill="url(#glow)"/>
-<g fill="#ffcc4a"><path d="M62 70l3 8 8 3-8 3-3 8-3-8-8-3 8-3z"/><path d="M340 60l2 6 6 2-6 2-2 6-2-6-6-2 6-2z"/><path d="M338 200l2 5 5 2-5 2-2 5-2-5-5-2 5-2z" opacity=".8"/><circle cx="90" cy="190" r="3"/><circle cx="318" cy="120" r="2.5"/></g>
-<ellipse cx="200" cy="140" rx="122" ry="34" transform="rotate(-14 200 140)" fill="none" stroke="#ffcc4a" stroke-width="2.5" stroke-dasharray="7 7" opacity=".9"/>
-<circle cx="200" cy="140" r="78" fill="url(#sea)"/>
-<g clip-path="url(#gc)">
-<path d="M150 82c18-10 40-6 50 6 6 8-2 16 8 22 12 7 30-2 38 10 7 10-6 20-18 22-14 2-20 14-34 12-16-2-14-20-28-24-14-4-28 4-34-8-6-12 4-32 18-40z" fill="#8be0a4"/>
-<path d="M226 168c14-4 30 2 34 14 4 12-8 26-22 26s-24-10-24-22c0-8 4-15 12-18z" fill="#8be0a4"/>
-<path d="M128 150c10-2 18 6 16 16-2 9-12 12-18 6-6-6-6-20 2-22z" fill="#8be0a4"/>
-<g fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="1.5"><ellipse cx="200" cy="140" rx="40" ry="78"/><path d="M200 62v156M122 140h156M130 105h140M130 175h140"/></g>
-<ellipse cx="172" cy="105" rx="26" ry="14" fill="#fff" opacity=".18" transform="rotate(-30 172 105)"/>
-</g>
-<circle cx="200" cy="140" r="78" fill="none" stroke="#0a2a44" stroke-width="3"/>
-<g transform="rotate(-14 200 140)"><clipPath id="oc"><rect x="60" y="140" width="280" height="60"/></clipPath><ellipse cx="200" cy="140" rx="122" ry="34" clip-path="url(#oc)" fill="none" stroke="#ffcc4a" stroke-width="2.5" stroke-dasharray="7 7"/><circle cx="312" cy="154" r="6" fill="#ffcc4a"/></g>
-<g transform="translate(236 118)"><path d="M0 0c-8 0-14 6-14 14 0 10 14 24 14 24s14-14 14-24c0-8-6-14-14-14z" fill="#ff6b4a" stroke="#fff" stroke-width="2"/><circle cx="0" cy="14" r="5" fill="#fff"/></g>
-<g transform="translate(200 62)">
-<path d="M-26 6v14c0 6 12 11 26 11s26-5 26-11V6" fill="#14213d"/>
-<path d="M0-16L52 2 0 20-52 2z" fill="#1d2f52" stroke="#cfe0ec" stroke-width="1.5"/>
-<path d="M0 2l38 0v22" fill="none" stroke="#ffcc4a" stroke-width="2.5" stroke-linecap="round"/>
-<path d="M34 24h8l-1 10h-6z" fill="#ffcc4a"/>
-<circle cx="0" cy="2" r="3.5" fill="#ffcc4a"/>
-</g>
-<path d="M200 236c-34-16-78-18-118-8v62c40-10 84-8 118 8z" fill="#ff6b4a"/>
-<path d="M200 236c34-16 78-18 118-8v62c-40-10-84-8-118 8z" fill="#e0533a"/>
-<path d="M200 230c-30-14-70-16-108-8v58c38-8 78-6 108 8z" fill="#f4f7f9"/>
-<path d="M200 230c30-14 70-16 108-8v58c-38-8-78-6-108 8z" fill="#e6eef4"/>
-<g fill="none" stroke="#c4d2dd" stroke-width="1.5" stroke-linecap="round"><path d="M108 236c26-5 52-4 76 3M108 250c26-5 52-4 76 3M108 264c26-5 52-4 76 3M216 239c24-7 50-8 76-3M216 253c24-7 50-8 76-3M216 267c24-7 50-8 76-3"/></g>
-<path d="M200 230v58" stroke="#c4d2dd" stroke-width="2"/>
-</svg>
+<figure class="globe">
+<svg id="globe" viewBox="-78 -4 576 428" role="img" aria-label="Kendi ekseninde dönen Dünya küresi ve çevresinde dolanan Ay; Türkiye ve Eskişehir işaretli"></svg>
+<figcaption><span class="dot"></span>Eskişehir · 39°47′K 30°31′D<br><span>Dünya ve Ay · Ortografik izdüşüm · Veri: Natural Earth</span></figcaption>
+</figure>
 
 </header>
 <main class="wrap">
@@ -112,4 +97,131 @@ footer{padding:28px max(5vw,16px);color:var(--muted);font-size:14px;text-align:c
 </section>
 </main>
 <footer>© 2026 Betul Yıldız</footer>
+<script src="https://cdn.jsdelivr.net/npm/d3-array@3"></script>
+<script src="https://cdn.jsdelivr.net/npm/d3-geo@3"></script>
+<script src="https://cdn.jsdelivr.net/npm/topojson-client@3"></script>
+<script>
+/* ===== Samanyolu arka planı ===== */
+(function(){
+  var cv=document.querySelector(".space"); if(!cv||!cv.getContext) return;
+  var hero=cv.parentNode, ctx=cv.getContext("2d"), off=null, S=0, tw=[], ang=0, t0=null;
+  var reduce=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches;
+  function gauss(){var u=0,v=0;while(!u)u=Math.random();while(!v)v=Math.random();return Math.sqrt(-2*Math.log(u))*Math.cos(2*Math.PI*v);}
+  function build(){
+    var dpr=Math.min(window.devicePixelRatio||1,2), w=hero.clientWidth, h=hero.clientHeight;
+    cv.width=w*dpr; cv.height=h*dpr;
+    S=Math.ceil(2*Math.hypot(w*.72,h*.5)*1.08*dpr);
+    off=document.createElement("canvas"); off.width=off.height=S;
+    var o=off.getContext("2d"), c=S/2, bandAng=-0.42, ca=Math.cos(bandAng), sa=Math.sin(bandAng);
+    function bp(t,p){return [c+t*ca-p*sa, c+t*sa+p*ca];}
+    // parlak bant
+    for(var i=0;i<70;i++){
+      var t=(Math.random()-.5)*S*1.1, p=gauss()*S*.035, q=bp(t,p), r=S*(.04+Math.random()*.09);
+      var core=Math.exp(-Math.pow((t-S*.12)/(S*.18),2));
+      var g=o.createRadialGradient(q[0],q[1],0,q[0],q[1],r);
+      var col=core>.4?"255,214,180":(Math.random()<.5?"150,175,255":"190,200,240");
+      g.addColorStop(0,"rgba("+col+","+(.035+core*.05)+")"); g.addColorStop(1,"rgba("+col+",0)");
+      o.fillStyle=g; o.beginPath(); o.arc(q[0],q[1],r,0,7); o.fill();
+    }
+    // toz şeritleri
+    for(var i=0;i<45;i++){
+      var t=(Math.random()-.5)*S*.9, p=gauss()*S*.012, q=bp(t,p), r=S*(.012+Math.random()*.03);
+      var g=o.createRadialGradient(q[0],q[1],0,q[0],q[1],r);
+      g.addColorStop(0,"rgba(3,8,18,.35)"); g.addColorStop(1,"rgba(3,8,18,0)");
+      o.fillStyle=g; o.beginPath(); o.arc(q[0],q[1],r,0,7); o.fill();
+    }
+    // yıldızlar
+    var n=Math.round(S*S/220/dpr/dpr); tw=[];
+    for(var i=0;i<n;i++){
+      var x,y; if(Math.random()<.55){var q=bp((Math.random()-.5)*S*1.2, gauss()*S*.05); x=q[0];y=q[1];} else {x=Math.random()*S;y=Math.random()*S;}
+      var r=(Math.random()<.97? .25+Math.random()*.7 : 1+Math.random()*.8)*dpr, a=.25+Math.random()*.7;
+      var k=Math.random(), col=k<.15?"200,215,255":k<.27?"255,225,190":"255,255,255";
+      o.fillStyle="rgba("+col+","+a+")"; o.fillRect(x,y,r,r);
+    }
+    for(var i=0;i<90;i++) tw.push({x:Math.random()*S,y:Math.random()*S,r:(1+Math.random()*1.2)*dpr,ph:Math.random()*6.28,sp:.6+Math.random()*1.4});
+  }
+  function frame(t){
+    if(t0!==null&&!reduce) ang+=(t-t0)*0.0000045;
+    t0=t;
+    var W=cv.width,H=cv.height;
+    ctx.clearRect(0,0,W,H);
+    ctx.save(); ctx.translate(W*.72,H*.5); ctx.rotate(ang); ctx.translate(-S/2,-S/2);
+    ctx.drawImage(off,0,0);
+    for(var i=0;i<tw.length;i++){var s=tw[i],a=.35+.65*(.5+.5*Math.sin(t/1000*s.sp+s.ph));
+      ctx.fillStyle="rgba(255,255,255,"+a.toFixed(2)+")"; ctx.beginPath(); ctx.arc(s.x,s.y,s.r,0,7); ctx.fill();}
+    ctx.restore();
+    if(!reduce) requestAnimationFrame(frame);
+  }
+  build(); requestAnimationFrame(frame);
+  var rt; window.addEventListener("resize",function(){clearTimeout(rt);rt=setTimeout(function(){build(); if(reduce) frame(0);},200);});
+})();
+/* ===== Dünya ve Ay ===== */
+(function(){
+  var svg=document.getElementById("globe"); if(!svg||!window.d3||!window.topojson) return;
+  var NS="http://www.w3.org/2000/svg", C=210, R=180;
+  function el(n,a,p){var e=document.createElementNS(NS,n);for(var k in a)e.setAttribute(k,a[k]);(p||svg).appendChild(e);return e;}
+  var defs=el("defs",{});
+  function rg(id,attrs,stops){var g=el("radialGradient",Object.assign({id:id},attrs),defs);stops.forEach(function(s){el("stop",{offset:s[0],"stop-color":s[1],"stop-opacity":s[2]==null?1:s[2]},g);});}
+  rg("oc",{cx:"40%",cy:"35%",r:"75%"},[["0","#1d5a86"],["1","#071d31"]]);
+  rg("atm",{cx:"50%",cy:"50%",r:"50%"},[[".86","#6fb6e0",0],[".9","#6fb6e0",.35],["1","#6fb6e0",0]]);
+  rg("lit",{cx:"35%",cy:"30%",r:"80%"},[["0","#fff",.16],[".5","#fff",0],["1","#000",.5]]);
+  rg("moonB",{cx:"38%",cy:"36%",r:"70%"},[["0","#f1f0ea"],[".55","#c4c2bb"],["1","#7d7b76"]]);
+  rg("moonS",{cx:"30%",cy:"28%",r:"85%"},[[".45","#000",0],["1","#000",.72]]);
+  var earth=el("g",{});
+  el("circle",{cx:C,cy:C,r:R+28,fill:"url(#atm)"},earth);
+  el("circle",{cx:C,cy:C,r:R,fill:"url(#oc)"},earth);
+  var grat=el("path",{fill:"none",stroke:"#cfe0ec","stroke-opacity":".16","stroke-width":".7"},earth);
+  var land=el("path",{fill:"#b7c6d1","fill-opacity":".92"},earth);
+  var bord=el("path",{fill:"none",stroke:"#0b2a44","stroke-opacity":".55","stroke-width":".6"},earth);
+  var tr=el("path",{fill:"#ff6b4a","fill-opacity":".9",stroke:"#fff","stroke-width":".8","stroke-opacity":".8"},earth);
+  el("circle",{cx:C,cy:C,r:R,fill:"url(#lit)","pointer-events":"none"},earth);
+  el("circle",{cx:C,cy:C,r:R,fill:"none",stroke:"#cfe0ec","stroke-opacity":".35","stroke-width":"1"},earth);
+  var pin=el("g",{},earth);
+  var ring=el("circle",{r:"5",fill:"none",stroke:"#fff","stroke-width":"1.2"},pin);
+  el("circle",{r:"3.2",fill:"#fff"},pin);
+  // Ay
+  var moon=el("g",{}), mIn=el("g",{},moon);
+  el("circle",{r:"24",fill:"url(#moonB)"},mIn);
+  [[-8,-6,7,4,.32],[6,5,9,6,.28],[-3,10,6,4,.25],[9,-9,5,3,.22]].forEach(function(m){el("ellipse",{cx:m[0],cy:m[1],rx:m[2],ry:m[3],fill:"#6d6b66","fill-opacity":m[4]},mIn);});
+  [[-12,4,2.6],[3,-13,2],[13,2,1.8],[-5,15,1.6],[1,0,1.4],[-15,-10,1.3],[10,13,2.2],[16,-5,1.2]].forEach(function(k){
+    el("circle",{cx:k[0],cy:k[1],r:k[2],fill:"#8a8882","fill-opacity":".55",stroke:"#f4f3ee","stroke-opacity":".35","stroke-width":".5"},mIn);});
+  el("circle",{r:"24",fill:"url(#moonS)"},mIn);
+  var proj=d3.geoOrthographic().scale(R).translate([C,C]).clipAngle(90).precision(.4);
+  var path=d3.geoPath(proj), graticule=d3.geoGraticule10(), esk=[30.52,39.78];
+  var rot=[-18,-30,0], world=null, borders=null, turkey=null, front=null, th=-0.4;
+  function placeMoon(){
+    var tilt=-0.2, x=255*Math.cos(th), y=58*Math.sin(th), X=C+x*Math.cos(tilt)-y*Math.sin(tilt), Y=C+x*Math.sin(tilt)+y*Math.cos(tilt);
+    var f=Math.sin(th)>0, sc=1+.14*Math.sin(th);
+    moon.setAttribute("transform","translate("+X.toFixed(1)+","+Y.toFixed(1)+") scale("+sc.toFixed(3)+")");
+    if(f!==front){ front=f; if(f) svg.appendChild(moon); else svg.insertBefore(moon,earth); }
+  }
+  function draw(){
+    proj.rotate(rot);
+    grat.setAttribute("d",path(graticule));
+    if(world){land.setAttribute("d",path(world));bord.setAttribute("d",path(borders));tr.setAttribute("d",path(turkey)||"");}
+    var vis=d3.geoDistance(esk,[-rot[0],-rot[1]])<Math.PI/2-0.05, p=proj(esk);
+    pin.setAttribute("transform","translate("+p[0]+","+p[1]+")"); pin.style.display=vis?"":"none";
+    placeMoon();
+  }
+  var reduce=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var dragging=false,last=null,t0=null;
+  function tick(t){
+    if(t0!==null){ var dt=t-t0; if(!dragging) rot[0]+=dt*0.004; th+=dt*0.00016; }
+    t0=t; var pulse=(t/1600)%1;
+    ring.setAttribute("r",(5+pulse*9).toFixed(1)); ring.setAttribute("stroke-opacity",(1-pulse).toFixed(2));
+    draw(); requestAnimationFrame(tick);
+  }
+  svg.addEventListener("pointerdown",function(e){dragging=true;last=[e.clientX,e.clientY];svg.setPointerCapture(e.pointerId);});
+  svg.addEventListener("pointermove",function(e){if(!dragging)return;var k=0.35;rot[0]+=(e.clientX-last[0])*k;rot[1]=Math.max(-70,Math.min(70,rot[1]-(e.clientY-last[1])*k));last=[e.clientX,e.clientY];});
+  svg.addEventListener("pointerup",function(){dragging=false;});svg.addEventListener("pointercancel",function(){dragging=false;});
+  draw();
+  fetch("https://cdn.jsdelivr.net/npm/world-atlas@2/countries-110m.json").then(function(r){return r.json();}).then(function(w){
+    world=topojson.feature(w,w.objects.land);
+    borders=topojson.mesh(w,w.objects.countries,function(a,b){return a!==b;});
+    turkey=topojson.feature(w,w.objects.countries).features.filter(function(f){return f.id==="792";})[0];
+    draw();
+  }).catch(function(){});
+  if(!reduce) requestAnimationFrame(tick);
+})();
+</script>
 </body></html>
