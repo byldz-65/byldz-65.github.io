@@ -1,625 +1,115 @@
 <!DOCTYPE html>
-<html lang="tr">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Avrupa Birliği Yolculuğu · Bilgi Kartları Oyunu</title>
-<meta name="description" content="Avrupa Birliği’nin kuruluşu, genişlemesi, kurumları, siyasi coğrafyası ve Türkiye–AB ilişkileri üzerine bilgi kartları ve oyunlar.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Domine:wght@500;700&family=Nunito:wght@400;600;700;800&display=swap">
+<html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Betul Yıldız</title>
+<meta name="description" content="Betul Yıldız – sosyal bilgiler ve coğrafya eğitimi için etkinlikler ve eğitsel oyunlar">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-:root{
-  --navy:#14213D; --blue:#2B59A8; --blue-soft:#E6EDF8; --gold:#E8B53A; --gold-soft:#FBF1D6;
-  --bg:#F7F5EF; --card:#FFFFFF; --ink:#14213D; --muted:#4A5568; --line:#E4E0D4;
-  --ok:#1F7A55; --ok-soft:#E2F3EA; --bad:#B23A48; --bad-soft:#F8E4E7;
-  --radius:18px; --shadow:0 6px 20px rgba(20,33,61,.08);
-}
-*{box-sizing:border-box}
-html,body{margin:0}
-body{background:var(--bg);color:var(--ink);font-family:'Nunito',Arial,sans-serif;font-size:17px;line-height:1.5;min-height:100vh;display:flex;flex-direction:column}
-button{font-family:inherit;font-size:inherit;cursor:pointer;color:inherit}
-h1,h2,h3{font-family:'Domine',Georgia,serif;margin:0;line-height:1.2}
-a{color:var(--blue)}
-.wrap{width:100%;max-width:980px;margin:0 auto;padding:0 20px}
+/* Bu sayfayı düzenlemek için: GitHub'da index.html dosyasını açıp kalem simgesine basın,
+   aşağıdaki <main> bölümündeki metinleri değiştirin ve "Commit changes" deyin. */
+:root{color-scheme:light dark;--bg:light-dark(#f4f7f9,#0a1520);--ink:light-dark(#0f2233,#e6eef4);--sea:#0e3a5b;--acc:#ff6b4a;--muted:light-dark(#4f6475,#9db1c1);--line:light-dark(#d8e1e8,#1f3446);--card:light-dark(#ffffff,#102131)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+nav{background:var(--sea);color:#fff;display:flex;flex-wrap:wrap;gap:6px 22px;align-items:center;padding:14px max(5vw,16px)}
+nav b{font:800 18px Archivo,sans-serif;margin-right:auto}
+nav a{color:#cfe0ec;text-decoration:none;font-weight:500;padding:6px 0}nav a:hover{color:#fff}
+.hero{background:var(--sea);color:#fff;padding:clamp(36px,6vw,80px) max(5vw,16px) clamp(44px,6vw,84px);display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:40px;align-items:center}
+h1{font:800 clamp(34px,5.5vw,56px)/1.05 Archivo,sans-serif;margin:0 0 12px;text-wrap:balance}
+.hero p{color:#cfe0ec;max-width:56ch;margin:0 0 8px}
+.role{font-size:19px;color:#fff!important;font-weight:500}
+.map{width:100%;max-width:420px;justify-self:end}
+.wrap{max-width:1100px;margin:0 auto;padding:0 max(5vw,16px)}
+section{padding:clamp(34px,5vw,60px) 0;border-bottom:1px solid var(--line)}
+h2{font:800 clamp(24px,3vw,32px)/1.1 Archivo,sans-serif;margin:0 0 18px}
+.lead{max-width:70ch}
+.tags{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.tags span{background:var(--card);border:1px solid var(--line);padding:8px 14px;border-radius:999px;font-weight:500;font-size:15px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px}
+.card h3{font:600 19px/1.3 Archivo,sans-serif;margin:0 0 8px}
+.card p{margin:0;color:var(--muted);font-size:15.5px}
+.game{display:grid;grid-template-columns:120px 1fr;gap:20px;align-items:center;text-decoration:none}
+.game:hover{border-color:var(--acc)}
+.btn{display:inline-block;margin-top:12px;background:var(--acc);color:#1a0d08;font-weight:600;padding:10px 16px;border-radius:8px;text-decoration:none}
+footer{padding:28px max(5vw,16px);color:var(--muted);font-size:14px;text-align:center}
+@media(max-width:700px){.hero{grid-template-columns:minmax(0,1fr)}.map{justify-self:start;max-width:300px}.game{grid-template-columns:80px 1fr}}
+</style></head><body>
+<nav><b>Betul Yıldız</b><a href="#hakkimda">Hakkımda</a><a href="#ogrenim">Öğrenim</a><a href="#materyaller">Etkinlikler ve oyunlar</a><a href="#iletisim">İletişim</a></nav>
+<header class="hero">
+<div>
+<h1>Betul Yıldız</h1>
+<p class="role">Sosyal Bilgiler Eğitimi doktora öğrencisi</p>
+<p>Anadolu Üniversitesi, Lisansüstü Eğitim Enstitüsü, Türkçe ve Sosyal Bilimler Eğitimi Anabilim Dalı</p>
+</div>
+<svg class="map" viewBox="0 0 400 320" role="img" aria-label="Açık kitabın üzerinde yükselen, kepli dünya küresi">
+<defs>
+<clipPath id="gc"><circle cx="200" cy="140" r="78"/></clipPath>
+<radialGradient id="glow" cx="50%" cy="45%" r="50%"><stop offset="0" stop-color="#2f7fb8" stop-opacity=".55"/><stop offset="1" stop-color="#2f7fb8" stop-opacity="0"/></radialGradient>
+<linearGradient id="sea" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5cc3ef"/><stop offset="1" stop-color="#1f78b4"/></linearGradient>
+</defs>
+<circle cx="200" cy="150" r="150" fill="url(#glow)"/>
+<g fill="#ffcc4a"><path d="M62 70l3 8 8 3-8 3-3 8-3-8-8-3 8-3z"/><path d="M340 60l2 6 6 2-6 2-2 6-2-6-6-2 6-2z"/><path d="M338 200l2 5 5 2-5 2-2 5-2-5-5-2 5-2z" opacity=".8"/><circle cx="90" cy="190" r="3"/><circle cx="318" cy="120" r="2.5"/></g>
+<ellipse cx="200" cy="140" rx="122" ry="34" transform="rotate(-14 200 140)" fill="none" stroke="#ffcc4a" stroke-width="2.5" stroke-dasharray="7 7" opacity=".9"/>
+<circle cx="200" cy="140" r="78" fill="url(#sea)"/>
+<g clip-path="url(#gc)">
+<path d="M150 82c18-10 40-6 50 6 6 8-2 16 8 22 12 7 30-2 38 10 7 10-6 20-18 22-14 2-20 14-34 12-16-2-14-20-28-24-14-4-28 4-34-8-6-12 4-32 18-40z" fill="#8be0a4"/>
+<path d="M226 168c14-4 30 2 34 14 4 12-8 26-22 26s-24-10-24-22c0-8 4-15 12-18z" fill="#8be0a4"/>
+<path d="M128 150c10-2 18 6 16 16-2 9-12 12-18 6-6-6-6-20 2-22z" fill="#8be0a4"/>
+<g fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="1.5"><ellipse cx="200" cy="140" rx="40" ry="78"/><path d="M200 62v156M122 140h156M130 105h140M130 175h140"/></g>
+<ellipse cx="172" cy="105" rx="26" ry="14" fill="#fff" opacity=".18" transform="rotate(-30 172 105)"/>
+</g>
+<circle cx="200" cy="140" r="78" fill="none" stroke="#0a2a44" stroke-width="3"/>
+<g transform="rotate(-14 200 140)"><clipPath id="oc"><rect x="60" y="140" width="280" height="60"/></clipPath><ellipse cx="200" cy="140" rx="122" ry="34" clip-path="url(#oc)" fill="none" stroke="#ffcc4a" stroke-width="2.5" stroke-dasharray="7 7"/><circle cx="312" cy="154" r="6" fill="#ffcc4a"/></g>
+<g transform="translate(236 118)"><path d="M0 0c-8 0-14 6-14 14 0 10 14 24 14 24s14-14 14-24c0-8-6-14-14-14z" fill="#ff6b4a" stroke="#fff" stroke-width="2"/><circle cx="0" cy="14" r="5" fill="#fff"/></g>
+<g transform="translate(200 62)">
+<path d="M-26 6v14c0 6 12 11 26 11s26-5 26-11V6" fill="#14213d"/>
+<path d="M0-16L52 2 0 20-52 2z" fill="#1d2f52" stroke="#cfe0ec" stroke-width="1.5"/>
+<path d="M0 2l38 0v22" fill="none" stroke="#ffcc4a" stroke-width="2.5" stroke-linecap="round"/>
+<path d="M34 24h8l-1 10h-6z" fill="#ffcc4a"/>
+<circle cx="0" cy="2" r="3.5" fill="#ffcc4a"/>
+</g>
+<path d="M200 236c-34-16-78-18-118-8v62c40-10 84-8 118 8z" fill="#ff6b4a"/>
+<path d="M200 236c34-16 78-18 118-8v62c-40-10-84-8-118 8z" fill="#e0533a"/>
+<path d="M200 230c-30-14-70-16-108-8v58c38-8 78-6 108 8z" fill="#f4f7f9"/>
+<path d="M200 230c30-14 70-16 108-8v58c-38-8-78-6-108 8z" fill="#e6eef4"/>
+<g fill="none" stroke="#c4d2dd" stroke-width="1.5" stroke-linecap="round"><path d="M108 236c26-5 52-4 76 3M108 250c26-5 52-4 76 3M108 264c26-5 52-4 76 3M216 239c24-7 50-8 76-3M216 253c24-7 50-8 76-3M216 267c24-7 50-8 76-3"/></g>
+<path d="M200 230v58" stroke="#c4d2dd" stroke-width="2"/>
+</svg>
 
-/* Üst bar */
-header.top{background:var(--navy);color:#F7F5EF;padding:14px 0}
-header.top .wrap{display:flex;align-items:center;gap:14px;justify-content:space-between}
-.brand{display:flex;align-items:center;gap:12px;background:none;border:0;padding:0;color:inherit;text-align:left}
-.brand svg{flex:none}
-.brand b{font-family:'Domine',Georgia,serif;font-size:20px;display:block}
-.brand small{color:#C9D3E3;font-size:13px}
-.xp{display:flex;align-items:center;gap:10px;background:#1E2E52;border-radius:999px;padding:6px 14px 6px 8px;font-weight:700;font-size:15px;white-space:nowrap}
-.xp .lvl{background:var(--gold);color:var(--navy);border-radius:999px;padding:2px 10px;font-size:13px}
-
-main{flex:1;padding:28px 0 40px}
-.screen{animation:fade .35s ease both}
-@keyframes fade{from{opacity:0;transform:translateY(8px)}}
-
-/* Ana ekran */
-.hero{display:flex;gap:24px;align-items:center;margin-bottom:26px}
-.hero h1{font-size:34px;margin-bottom:8px}
-.hero p{margin:0;color:var(--muted);max-width:620px}
-.modes{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
-.mode{background:var(--card);border:2px solid transparent;border-radius:var(--radius);box-shadow:var(--shadow);padding:22px;text-align:left;display:flex;gap:16px;align-items:flex-start;transition:transform .15s,border-color .15s}
-.mode:hover,.mode:focus-visible{transform:translateY(-3px);border-color:var(--gold);outline:none}
-.mode .ic{flex:none;width:56px;height:56px;border-radius:14px;display:grid;place-items:center;font-size:28px}
-.mode h3{font-size:20px;margin-bottom:4px}
-.mode p{margin:0;color:var(--muted);font-size:15px}
-.cats-info{margin-top:26px;background:var(--card);border-radius:var(--radius);padding:18px 22px;box-shadow:var(--shadow)}
-.cats-info h3{font-size:17px;margin-bottom:10px}
-
-/* Kategori çipleri */
-.chips{display:flex;flex-wrap:wrap;gap:8px}
-.chip{border:2px solid var(--line);background:var(--card);border-radius:999px;padding:6px 14px;font-weight:700;font-size:14px;display:inline-flex;align-items:center;gap:6px}
-.chip .dot{width:10px;height:10px;border-radius:50%}
-.chip[aria-pressed="true"]{background:var(--navy);border-color:var(--navy);color:#fff}
-.chip.static{cursor:default}
-
-/* Ortak */
-.bar-top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:18px;flex-wrap:wrap}
-.back{background:none;border:0;font-weight:800;color:var(--blue);padding:6px 0;display:inline-flex;align-items:center;gap:6px}
-.title-sm{font-size:26px}
-.btn{border:0;border-radius:12px;padding:12px 20px;font-weight:800;background:var(--navy);color:#fff;transition:transform .1s,filter .15s}
-.btn:hover{filter:brightness(1.12)}
-.btn:active{transform:scale(.97)}
-.btn.gold{background:var(--gold);color:var(--navy)}
-.btn.ghost{background:var(--card);color:var(--navy);border:2px solid var(--line)}
-.btn.ok{background:var(--ok)}
-.btn.bad{background:var(--bad)}
-.btn:disabled{opacity:.45;cursor:not-allowed}
-.row{display:flex;gap:12px;flex-wrap:wrap;justify-content:center}
-.progress{height:10px;background:var(--line);border-radius:999px;overflow:hidden;flex:1;min-width:120px}
-.progress i{display:block;height:100%;background:var(--gold);border-radius:999px;transition:width .3s}
-.meta{font-weight:700;color:var(--muted);font-size:15px}
-.panel{background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);padding:24px}
-.tag{display:inline-block;border-radius:999px;padding:3px 12px;font-size:13px;font-weight:800;color:#fff}
-
-/* Bilgi kartı */
-.flash-area{perspective:1400px;margin:8px auto 18px;max-width:680px}
-.flash{position:relative;width:100%;min-height:340px;border:0;padding:0;background:none;transform-style:preserve-3d;transition:transform .55s cubic-bezier(.2,.7,.2,1);display:block}
-.flash.flipped{transform:rotateY(180deg)}
-.face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:22px;box-shadow:var(--shadow);padding:28px 30px;display:flex;flex-direction:column;text-align:left}
-.front{background:var(--card);border-top:8px solid var(--blue)}
-.back-f{background:var(--navy);color:#F7F5EF;transform:rotateY(180deg);border-top:8px solid var(--gold)}
-.face .q{font-family:'Domine',Georgia,serif;font-size:25px;line-height:1.35;margin:auto 0}
-.face .hint{color:var(--muted);font-size:14px;font-weight:700}
-.back-f .a{font-family:'Domine',Georgia,serif;font-size:28px;color:var(--gold);margin:16px 0 12px;line-height:1.3}
-.back-f .d{color:#D5DDEA;font-size:17px}
-.back-f .hint{color:#A9B6CC;margin-top:auto;padding-top:12px}
-.done{text-align:center;padding:40px 24px}
-.done .big{font-size:64px}
-.done h2{font-size:28px;margin:8px 0}
-
-/* Yarışma */
-.qcard{max-width:760px;margin:0 auto}
-.qtext{font-family:'Domine',Georgia,serif;font-size:24px;line-height:1.35;margin:14px 0 20px}
-.opts{display:grid;gap:12px}
-.opt{text-align:left;background:var(--card);border:2px solid var(--line);border-radius:14px;padding:14px 18px;font-weight:700;display:flex;gap:12px;align-items:center;transition:border-color .15s,background .15s}
-.opt:hover:not(:disabled){border-color:var(--blue)}
-.opt .l{flex:none;width:32px;height:32px;border-radius:50%;background:var(--blue-soft);color:var(--blue);display:grid;place-items:center;font-weight:800}
-.opt.right{border-color:var(--ok);background:var(--ok-soft)}
-.opt.right .l{background:var(--ok);color:#fff}
-.opt.wrong{border-color:var(--bad);background:var(--bad-soft)}
-.opt.wrong .l{background:var(--bad);color:#fff}
-.opt:disabled{cursor:default}
-.timer{height:8px;background:var(--line);border-radius:999px;overflow:hidden;margin-top:6px}
-.timer i{display:block;height:100%;background:var(--blue);width:100%}
-.feedback{margin-top:18px;border-radius:14px;padding:16px 18px}
-.feedback.ok{background:var(--ok-soft)}
-.feedback.bad{background:var(--bad-soft)}
-.feedback b{display:block;margin-bottom:4px}
-.stats{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin:18px 0}
-.stat{background:var(--blue-soft);border-radius:14px;padding:12px 18px;text-align:center;min-width:120px}
-.stat b{display:block;font-family:'Domine',Georgia,serif;font-size:30px;color:var(--blue)}
-.review{text-align:left;margin-top:16px}
-.review li{margin-bottom:10px}
-.streak{color:var(--gold);font-weight:800}
-
-/* Kronoloji */
-.slots{display:grid;gap:10px;margin:16px 0}
-.slot{display:flex;align-items:center;gap:12px;background:var(--card);border:2px dashed var(--line);border-radius:14px;min-height:58px;padding:10px 14px}
-.slot .n{flex:none;width:34px;height:34px;border-radius:50%;background:var(--navy);color:#fff;display:grid;place-items:center;font-weight:800}
-.slot.filled{border-style:solid;border-color:var(--blue)}
-.slot.right{border-color:var(--ok);background:var(--ok-soft)}
-.slot.wrong{border-color:var(--bad);background:var(--bad-soft)}
-.slot button{background:none;border:0;text-align:left;font-weight:700;flex:1;padding:0}
-.slot .yr{font-family:'Domine',Georgia,serif;font-weight:700;color:var(--blue);margin-left:auto}
-.pool{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin:8px 0 18px}
-.ev{background:var(--gold-soft);border:2px solid var(--gold);border-radius:12px;padding:10px 14px;font-weight:700;max-width:100%}
-.ev:hover{filter:brightness(.97)}
-
-/* Eşleştirme */
-.match{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-.col{display:grid;gap:10px;align-content:start}
-.col h3{font-size:16px;color:var(--muted);font-family:'Nunito',Arial,sans-serif;font-weight:800;text-transform:uppercase;letter-spacing:1px}
-.mi{background:var(--card);border:2px solid var(--line);border-radius:12px;padding:12px 14px;font-weight:700;text-align:left;min-height:52px;transition:all .15s}
-.mi:hover:not(:disabled){border-color:var(--blue)}
-.mi.sel{border-color:var(--blue);background:var(--blue-soft)}
-.mi.paired{border-color:var(--ok);background:var(--ok-soft);color:var(--ok);cursor:default}
-.mi.shake{animation:shake .35s;border-color:var(--bad);background:var(--bad-soft)}
-@keyframes shake{25%{transform:translateX(-6px)}50%{transform:translateX(6px)}75%{transform:translateX(-3px)}}
-
-footer{background:var(--navy);color:#C9D3E3;font-size:14px;padding:18px 0}
-footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
-
-/* Konfeti */
-.confetti{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:50}
-.confetti span{position:absolute;top:-30px;font-size:22px;color:var(--gold);animation:fall 1.8s ease-in forwards}
-@keyframes fall{to{transform:translateY(110vh) rotate(540deg);opacity:.2}}
-.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--navy);color:#fff;padding:12px 20px;border-radius:999px;font-weight:800;box-shadow:var(--shadow);z-index:60;animation:fade .3s}
-
-@media (max-width:700px){
-  body{font-size:16px}
-  .modes{grid-template-columns:1fr}
-  .hero h1{font-size:27px}
-  .hero svg{display:none}
-  .face .q{font-size:21px}
-  .back-f .a{font-size:23px}
-  .qtext{font-size:20px}
-  .match{gap:8px}
-  .mi{font-size:14px;padding:10px}
-  .brand small{display:none}
-}
-@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
-</style>
-</head>
-<body>
-<header class="top">
-  <div class="wrap">
-    <button class="brand" onclick="go('home')" aria-label="Ana sayfaya dön">
-      <svg width="42" height="42" viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="100" r="98" fill="#2B59A8"/><g fill="#E8B53A"><circle cx="100" cy="30" r="9"/><circle cx="135" cy="39.4" r="9"/><circle cx="160.6" cy="65" r="9"/><circle cx="170" cy="100" r="9"/><circle cx="160.6" cy="135" r="9"/><circle cx="135" cy="160.6" r="9"/><circle cx="100" cy="170" r="9"/><circle cx="65" cy="160.6" r="9"/><circle cx="39.4" cy="135" r="9"/><circle cx="30" cy="100" r="9"/><circle cx="39.4" cy="65" r="9"/><circle cx="65" cy="39.4" r="9"/></g></svg>
-      <span><b>Avrupa Birliği Yolculuğu</b><small>Siyasi Coğrafya · Bilgi Kartları Oyunu</small></span>
-    </button>
-    <div class="xp" aria-live="polite"><span class="lvl" id="lvl">Gözlemci</span><span id="xp">0 puan</span></div>
-  </div>
 </header>
-
-<main><div class="wrap" id="app"></div></main>
-
-<footer>
-  <div class="wrap">
-    <span>Hazırlayan: Betul Yıldız · Sosyal Bilgiler Eğitimi</span>
-    <span>Konu: Avrupa Birliği ve Siyasi Coğrafya</span>
-  </div>
-</footer>
-
-<script>
-/* ============ KATEGORİLER ============ */
-const CATS = {
-  kurulus:   {ad:"Kuruluş",               renk:"#2B59A8", ic:"🕊️"},
-  ekonomi:   {ad:"Gümrük Birliği ve Euro", renk:"#B7791F", ic:"💶"},
-  genisleme: {ad:"Genişleme",             renk:"#2F855A", ic:"🗺️"},
-  derinlesme:{ad:"Derinleşme ve Antlaşmalar", renk:"#6B46C1", ic:"📜"},
-  olcutler:  {ad:"Kopenhag Kriterleri",   renk:"#C05621", ic:"✅"},
-  kurumlar:  {ad:"Kurumlar ve Rakamlar",  renk:"#2C5282", ic:"🏛️"},
-  cografya:  {ad:"Siyasi Coğrafya",       renk:"#97266D", ic:"🧭"},
-  nato:      {ad:"NATO ve AB",            renk:"#285E61", ic:"🛡️"},
-  turkiye:   {ad:"Türkiye ve AB",         renk:"#B23A48", ic:"🇹🇷"}
-};
-
-/* ============ BİLGİ KARTLARI ============
-   [kategori, soru, doğru cevap, [yanlış seçenekler], açıklama] */
-const CARDS = [
-["kurulus","1849’da “Avrupa Birleşik Devletleri” hayalini dile getiren yazar kimdir?","Victor Hugo",["Jean Monnet","Winston Churchill","Robert Schuman"],"Hugo, Paris Barış Kongresi’nde savaşların değil barışın birleştirdiği bir Avrupa düşledi. Bu fikir uzun süre bir hayal olarak kaldı."],
-["kurulus","20. yüzyılda Batı Avrupa hangi iki süper güç arasında kaldı?","ABD ve SSCB",["Birleşik Krallık ve Fransa","Almanya ve Rusya","Çin ve ABD"],"İki kutuplu dünyada “Avrupa Birleşik Devletleri” fikri, üçüncü bir güç olma arayışıydı."],
-["kurulus","Soğuk Savaş’ta Avrupa’yı Doğu ve Batı bloklarına ayıran sınıra ne ad verilir?","Demir Perde",["Maginot Hattı","Ren Sınırı","Berlin Koridoru"],"Demir Perde kıtayı ikiye böldü; Almanya da Doğu ve Batı olarak ayrıldı."],
-["kurulus","Bugün “Avrupa Günü” olarak kutlanan Schuman Bildirgesi hangi tarihte açıklandı?","9 Mayıs 1950",["18 Nisan 1951","25 Mart 1957","1 Kasım 1993"],"Fransa, kömür ve çelik üretimini Almanya ile birlikte ortak bir otoriteye bırakmayı önerdi. Bildirgeyi Robert Schuman, Jean Monnet ile hazırladı."],
-["kurulus","Avrupa Kömür ve Çelik Topluluğu’nu (AKÇT) kuran antlaşma hangisidir?","Paris Antlaşması (1951)",["Roma Antlaşmaları (1957)","Maastricht Antlaşması (1992)","Lizbon Antlaşması (2007)"],"Paris Antlaşması 18 Nisan 1951’de imzalandı, 1952’de yürürlüğe girdi."],
-["kurulus","Hangisi AKÇT’nin altı kurucu ülkesinden biri değildir?","Birleşik Krallık",["Lüksemburg","İtalya","Hollanda"],"Kurucular: Fransa, Batı Almanya, İtalya, Belçika, Hollanda ve Lüksemburg. Birleşik Krallık 1973’te katıldı."],
-["kurulus","Avrupa bütünleşmesi neden kömür ve çelikle başladı?","Savaş sanayisinin hammaddesi oldukları için",["En çok ihraç edilen ürünler oldukları için","Tarımı geliştirmek için","Ortak paraya geçmek için"],"Ortak yönetim, Fransa ile Almanya arasında yeni bir savaşı “maddi olarak imkânsız” kılmayı amaçladı."],
-["kurulus","Yüzyıllarca Fransa ile Almanya arasında çekişme konusu olan maden havzaları hangileridir?","Ruhr, Saar ve Lorraine",["Silezya, Donbas ve Ural","Lombardiya, Piyemonte ve Toskana","Flandre, Valonya ve Brabant"],"Ruhr ve Saar Almanya’da, Lorraine Fransa’dadır. Sınır bölgelerindeki bu havzalar ortak yönetime alınınca sınırın anlamı değişti."],
-["kurulus","AKÇT’nin altı kurucusunu birbirine bağlayan coğrafi özellik nedir?","Bitişik konum, Ren havzası ve maden bölgeleri",["Ortak bir resmî dil","Hepsinin Akdeniz’e kıyısı olması","Aynı yönetim biçimi"],"Altı ülke Kuzey Denizi’nden Akdeniz’e uzanan bitişik bir kuşak oluşturur. Doğu Almanya Demir Perde’nin doğusunda kaldı."],
-["kurulus","1957 Roma Antlaşmaları hangi iki topluluğu kurdu?","AET ve AAET (Euratom)",["AKÇT ve NATO","AT ve AB","EFTA ve OECD"],"Avrupa Ekonomik Topluluğu ortak pazarı, Avrupa Atom Enerjisi Topluluğu nükleer enerjinin barışçıl kullanımını hedefledi. Antlaşmalar 1 Ocak 1958’de yürürlüğe girdi."],
-["kurulus","AKÇT, AET ve AAET’nin birleştirilmesiyle 1965’te başlayan süreç hangi yapıyı oluşturdu?","Avrupa Topluluğu (AT)",["Avrupa Birliği (AB)","Avrupa Konseyi","Avrupa Serbest Ticaret Birliği"],"Birleşme Antlaşması 1965’te imzalandı, 1967’de yürürlüğe girdi."],
-["kurulus","Birliğin adının geçirdiği üç aşama hangi sıradadır?","AKÇT/AET/AAET → AT → AB",["AT → AKÇT → AB","AB → AT → AET","AET → AB → AT"],"Maastricht Antlaşması ile Avrupa Topluluğu, Avrupa Birliği’ne dönüştü (Topsakal ve Hesapçıoğlu, 2001)."],
-
-["ekonomi","Gümrük birliğinin iki temel unsuru nedir?","İç gümrüklerin kaldırılması ve ortak dış tarife",["Ortak para ve ortak ordu","Serbest seyahat ve ortak vize","Ortak bütçe ve ortak vergi"],"Üyeler arasında vergi ve kotalar kalkar. Dışarıdan, örneğin ABD’den gelen mal hangi üyeden girerse girsin aynı vergiyi öder."],
-["ekonomi","Altı kurucu üye arasındaki gümrük birliği hangi tarihte tamamlandı?","1 Temmuz 1968",["1 Ocak 1958","1 Ocak 1973","1 Kasım 1993"],"Roma Antlaşması 12 yıllık bir geçiş öngörmüştü (hedef 1970). Süreç yaklaşık 1,5 yıl erken bitti."],
-["ekonomi","Tek pazarın “dört serbestliği” nelerdir?","Mallar, hizmetler, sermaye ve insanlar",["Basın, din, ifade ve toplanma","Ticaret, tarım, sanayi ve enerji","Vergi, para, bütçe ve borç"],"Dört serbestlik birlikte ve engelsiz işlediğinde tek pazar oluşur: bir vatandaş başka bir üye ülkede yaşayabilir, çalışabilir, okuyabilir."],
-["ekonomi","Kurucu antlaşmaları ilk kez kapsamlı biçimde değiştiren ve tek pazarı hedefleyen belge hangisidir?","Avrupa Tek Senedi (1986)",["Gündem 2000 (1997)","Schuman Bildirgesi (1950)","Katma Protokol (1973)"],"Paris (1951), Roma (1957), Avrupa Tek Senedi (1986) ve Maastricht (1992) AB’nin hukuki temellerini oluşturur."],
-["ekonomi","Euro nakit olarak hangi yıl kullanılmaya başlandı?","2002",["1999","1993","2009"],"Euro 1999’da hesaplarda, 2002’de cüzdanlarda kullanılmaya başlandı."],
-["ekonomi","2026 itibarıyla euroyu kullanan ülke sayısı kaçtır?","21",["27","19","24"],"Bulgaristan 1 Ocak 2026’da euroya geçerek euro alanının 21. üyesi oldu. Danimarka, İsveç ve Polonya gibi üyeler euroyu kullanmıyor."],
-["ekonomi","1 Ocak 2026’da euroya geçen ülke hangisidir?","Bulgaristan",["Romanya","Hırvatistan","Polonya"],"Euro alanı 2023’te Hırvatistan, 2026’da Bulgaristan ile genişledi."],
-
-["genisleme","İlk genişlemede (1972–73) Topluluğa katılan ülkeler hangileridir?","Birleşik Krallık, Danimarka, İrlanda",["İspanya, Portekiz, Yunanistan","Avusturya, İsveç, Finlandiya","Norveç, İzlanda, İsviçre"],"Üye sayısı 6’dan 9’a çıktı; Birlik sosyal, bölgesel ve çevresel konularda yeni bir derinlik kazandı."],
-["genisleme","Demokrasiye geçişin ardından 1981’de 10. üye olan ülke hangisidir?","Yunanistan",["Portekiz","İspanya","Malta"],"Yunanistan rejimini güçlendirmek için başvurdu. Kitapta 1980 olarak geçer; katılım 1 Ocak 1981’dir."],
-["genisleme","Diktatörlük dönemlerinin ardından 1985–86’da katılan iki ülke hangileridir?","İspanya ve Portekiz",["İtalya ve Yunanistan","Malta ve GKRY","Avusturya ve İsviçre"],"Franco ve Salazar dönemlerinden sonra üyelik, Avrupa’ya dönüş demekti. Üye sayısı 12’ye ulaştı."],
-["genisleme","1994–95’te katılarak üye sayısını 15’e çıkaran ülkeler hangileridir?","Avusturya, İsveç, Finlandiya",["Norveç, İsviçre, İzlanda","Polonya, Çekya, Macaristan","Danimarka, İrlanda, Birleşik Krallık"],"Tek pazarın çekiciliği bu ülkeleri birliğe yöneltti."],
-["genisleme","En büyük genişleme dalgası hangi tarihte gerçekleşti?","1 Mayıs 2004",["1 Ocak 1995","1 Ocak 2007","1 Temmuz 2013"],"Dublin Doruğu ile 10 ülke katıldı ve üye sayısı 25’e yükseldi. Çoğu eski Doğu Bloku ülkesiydi."],
-["genisleme","Hangisi 2004’te AB’ye katılan ülkelerden biri değildir?","Romanya",["Malta","Estonya","Slovenya"],"2004’te Polonya, Macaristan, Çekya, Slovenya, Estonya, Slovakya, Litvanya, Letonya, GKRY ve Malta katıldı. Romanya 2007’de katıldı."],
-["genisleme","2007 genişlemesiyle AB’nin sınırı hangi denize ulaştı?","Karadeniz",["Baltık Denizi","Ege Denizi","Hazar Denizi"],"Bulgaristan ve Romanya’nın katılımıyla üye sayısı 27 oldu."],
-["genisleme","2013’te AB’nin 28. üyesi olan ülke hangisidir?","Hırvatistan",["Sırbistan","Karadağ","Bosna-Hersek"],"Hırvatistan, Batı Balkanlar’dan katılan bir ülke olarak 28. üye oldu."],
-["genisleme","AB’den ayrılan ilk ülke hangisidir?","Birleşik Krallık",["Norveç","Danimarka","İsviçre"],"2020’deki Brexit ile AB ilk kez küçülerek 27 üyeye indi."],
-["genisleme","Birlik nasıl bir mekânsal genişleme izledi?","Önce batıda, 2004’ten sonra doğuda",["Önce doğuda, sonra batıda","Yalnızca güneye doğru","Akdeniz’den kuzeye doğru"],"Soğuk Savaş’ın bitişi Orta ve Doğu Avrupa’ya açılımı mümkün kıldı."],
-["genisleme","Bugün üyeliğe en yakın aday ülke hangisidir?","Karadağ",["Sırbistan","Türkiye","Gürcistan"],"Karadağ 33 müzakere faslının hepsini açtı, 21’ini geçici olarak kapattı (Avrupa Komisyonu, 2026)."],
-
-["derinlesme","Avrupa Parlamentosu ilk kez hangi yıl doğrudan halk oyuyla seçildi?","1979",["1957","1986","1992"],"1979’da vatandaşlar Avrupa Parlamentosu’nu ilk kez doğrudan seçti."],
-["derinlesme","“Vatandaşların Avrupa’sı” kararının alındığı doruk toplantıları hangileridir?","Fontainebleau (1984) ve Milano (1985)",["Helsinki (1999) ve Kopenhag (1993)","Dublin (2004) ve Roma (2004)","Lizbon (2007) ve Nice (2000)"],"Birliğin yalnızca ekonomik ilişkilere dayanmaması, vatandaşların ilgi ve çıkarlarının da gözetilmesi kararlaştırıldı."],
-["derinlesme","Avrupa Topluluğu’nu Avrupa Birliği’ne dönüştüren antlaşma hangisidir?","Maastricht Antlaşması (1992)",["Roma Antlaşmaları (1957)","Lizbon Antlaşması (2007)","Paris Antlaşması (1951)"],"Maastricht ile AB vatandaşlığı doğdu ve siyasi boyut öne çıktı. Antlaşma 1993’te yürürlüğe girdi."],
-["derinlesme","Üye ülkeler arasında sınır kontrollerini kaldıran düzenleme hangisidir?","Schengen",["Maastricht","Gündem 2000","Katma Protokol"],"Schengen anlaşması 1985’te imzalandı, 1995’te uygulanmaya başladı."],
-["derinlesme","Berlin Duvarı hangi tarihte yıkıldı?","9 Kasım 1989",["3 Ekim 1990","25 Aralık 1991","1 Mayıs 2004"],"İki Almanya 1990’da birleşti. Kitapta bu gelişmeler 1990 başlığı altında anlatılır."],
-["derinlesme","Avrupa’nın politik yapısını baştan aşağı değiştiren 1991 olayı nedir?","Sovyetler Birliği’nin dağılması",["Maastricht’in yürürlüğe girmesi","Euronun nakit kullanımı","NATO’nun kurulması"],"Doğu Bloku’nun çözülmesi AB’yi hızla yeni bir genişleme sürecine soktu (Eralp, 2004)."],
-["derinlesme","2004’te imzalanan Avrupa Anayasası neden yürürlüğe giremedi?","Fransa ve Hollanda referandumlarında reddedildi",["Türkiye veto etti","Avrupa Parlamentosu onaylamadı","Birleşik Krallık birlikten ayrıldı"],"2005’teki “hayır” oylarından sonra anayasa yürürlüğe giremedi."],
-["derinlesme","Avrupa Anayasası’nın yerini alan antlaşma hangisidir?","Lizbon Antlaşması",["Nice Antlaşması","Amsterdam Antlaşması","Maastricht Antlaşması"],"2007’de imzalandı, 2009’da yürürlüğe girdi; bugünkü kurumsal yapıyı şekillendirdi."],
-["derinlesme","Lizbon Antlaşması hazırlanırken hangi semboller metinden çıkarıldı?","Anayasa, bayrak ve marş",["Euro ve Schengen","Parlamento ve Komisyon","Vatandaşlık ve seçim"],"Liderler devletleşmeyi çağrıştıran sembolleri çıkarıp metni bir reform (tadil) antlaşmasına dönüştürdü."],
-["derinlesme","Avrupa bütünleşmesinin iki ekseni nedir?","Genişleme ve derinleşme",["Sanayileşme ve kentleşme","Silahlanma ve caydırıcılık","Merkezileşme ve yerelleşme"],"Genişleme yeni üyeleri, derinleşme ortak politikaların artmasını ifade eder."],
-
-["olcutler","AB üyelik ölçütlerinin belirlendiği doruk toplantısı hangisidir?","Kopenhag Doruğu (1993)",["Helsinki Zirvesi (1999)","Milano Doruğu (1985)","Brüksel Doruğu (2004)"],"Doğu Bloku’nun çözülmesi AB’yi üyelik ölçütlerini netleştirmeye zorladı."],
-["olcutler","Demokrasi, hukukun üstünlüğü, insan hakları ve azınlıklara saygı hangi Kopenhag kriterine girer?","Siyasi kriter",["Ekonomik kriter","Müktesebat kriteri","Coğrafi kriter"],"Türkiye ile müzakerelerin başlaması da siyasi kriterlerin yaşama geçirilmesine bağlandı."],
-["olcutler","İşleyen bir piyasa ekonomisi ve rekabet baskısına dayanabilme hangi kritere girer?","Ekonomik kriter",["Siyasi kriter","Müktesebat kriteri","Askerî kriter"],"Eski Doğu Bloku ülkeleri için bu, planlı ekonomiden piyasa ekonomisine geçiş demekti."],
-["olcutler","AB hukukunun bütününü benimseyip uygulayabilmek hangi kriterdir?","Müktesebat kriteri",["Siyasi kriter","Ekonomik kriter","Schengen kriteri"],"Üyelik yükümlülüklerini üstlenmek; siyasi, ekonomik ve parasal birliğin hedeflerine bağlı kalmak demektir."],
-["olcutler","1997’de açıklanan ve ölçütleri karşılamayan hiçbir ülkenin üye olamayacağını vurgulayan rapor hangisidir?","Gündem 2000",["Beyaz Kitap","Lizbon Stratejisi","Katılım Ortaklığı Belgesi"],"16 Temmuz 1997’de açıklanan rapor, ODAÜ ve GKRY’nin iki dalga hâlinde üye olmasını öngördü."],
-
-["kurumlar","Yasaları öneren ve uygulayan, AB’nin yürütme organı hangisidir?","Avrupa Komisyonu",["Avrupa Parlamentosu","Adalet Divanı","Avrupa Konseyi"],"Avrupa Komisyonu’nun merkezi Brüksel’dedir."],
-["kurumlar","Avrupa Parlamentosu’nun genel kurul toplantıları hangi şehirde yapılır?","Strazburg",["Frankfurt","Lüksemburg","Lahey"],"Strazburg, Fransa ile Almanya arasında el değiştirmiş Alsas bölgesindedir; uzlaşmanın simgesidir."],
-["kurumlar","AB hukukunun her yerde aynı uygulanmasını sağlayan Adalet Divanı hangi şehirdedir?","Lüksemburg",["Brüksel","Strazburg","Lahey"],"Lüksemburg aynı zamanda AKÇT’nin kurucu üyelerindendir."],
-["kurumlar","Euronun para politikasını yöneten Avrupa Merkez Bankası hangi şehirdedir?","Frankfurt",["Paris","Brüksel","Amsterdam"],"Avrupa Merkez Bankası Almanya’nın finans merkezi Frankfurt’tadır."],
-["kurumlar","Üye ülke liderlerinin birliğin genel yönünü ve önceliklerini belirlediği kurum hangisidir?","Avrupa Konseyi",["AB Konseyi","Avrupa Komisyonu","Avrupa Parlamentosu"],"AB Konseyi ise bakanlardan oluşur ve Parlamento ile birlikte yasaları kabul eder."],
-["kurumlar","AB’de kaç resmî dil vardır?","24",["27","12","6"],"27 üye devletin dilleri ortak kurumlarda eşit kabul edilir."],
-["kurumlar","AB’nin yaklaşık nüfusu ne kadardır?","450 milyon",["150 milyon","750 milyon","1 milyar"],"27 üye devlette yaklaşık 450 milyon kişi yaşar."],
-
-["cografya","Ne klasik bir uluslararası örgüt ne de tek bir devlet olan AB’nin yapısı nasıl tanımlanır?","Uluslarüstü (supranasyonal)",["Federal devlet","Konfederasyon","Askerî ittifak"],"Devletler sınırlarını silmeden egemenliklerinin bir kısmını ortak kurumlara devreder."],
-["cografya","Para, ticaret ve rekabet alanlarında yetkinin ortak kurumlara bırakılması hangi kavramla açıklanır?","Egemenlik devri",["Sömürgecilik","Yerelleşme","Tarafsızlık"],"AB hukuku ulusal hukukun önüne geçebilir."],
-["cografya","Schengen ile iç sınırların değişen işlevi hangi ifadeyle anlatılır?","Ayıran çizgiden buluşma alanına dönüştü",["Buluşma alanından askerî hatta dönüştü","Doğal sınırdan yapay sınıra dönüştü","Kara sınırından deniz sınırına dönüştü"],"İç sınırlar geçirgenleşti, dış sınır ise ortak olarak korunuyor. Siyasi coğrafyada bu, “sınırın yeniden inşası” örneğidir."],
-["cografya","Hangisi AB üyesi olmadığı hâlde Schengen Bölgesi’ndedir?","Norveç",["İrlanda","Türkiye","Birleşik Krallık"],"Norveç, İzlanda, İsviçre ve Lihtenştayn AB dışında ama Schengen’dedir. İşlevsel sınır ile siyasi sınır farklı olabilir."],
-["cografya","Schengen Bölgesi’nde kaç ülke vardır?","29",["27","21","32"],"Pasaportsuz dolaşım alanı AB üyeliğiyle birebir örtüşmez: GKRY ve İrlanda tam Schengen üyesi değildir."],
-["cografya","Uyum fonlarıyla geri kalmış bölgelerin desteklenmesi hangi siyasi coğrafya kavramıyla ilgilidir?","Bölge",["Jeopolitik","Egemenlik","Tarafsızlık"],"Ülkeler ortak ekonomik ve kültürel çıkar etrafında bir bölge oluşturdu."],
-["cografya","Genişlemenin jeopolitik sonucu olarak AB’nin sınırı nerelere dayandı?","Rusya ve Karadeniz’e",["Kuzey Afrika’ya","Orta Asya’ya","Basra Körfezi’ne"],"Genişleme, Soğuk Savaş sonrası güç dengesini değiştirdi."],
-["cografya","Avrupa Parlamentosu’nun Strazburg’da olması siyasi coğrafya açısından neyi simgeler?","Fransa–Almanya uzlaşmasını",["Akdeniz ticaretini","Soğuk Savaş’ın başlangıcını","İskandinav iş birliğini"],"Alsas bölgesi iki ülke arasında birçok kez el değiştirmişti."],
-
-["nato","NATO hangi tarihte kuruldu?","4 Nisan 1949",["9 Mayıs 1950","18 Nisan 1951","25 Mart 1957"],"NATO’nun merkezi Brüksel’dir; amacı üyelerin özgürlük ve güvenliğini korumaktır."],
-["nato","NATO ile AB arasındaki temel fark nedir?","NATO askerî, AB sivil bir güçtür",["NATO ekonomik, AB askerî bir güçtür","İkisi de askerî ittifaktır","İkisi de yalnızca Avrupa ülkelerinden oluşur"],"NATO, Kuzey Amerika ile Avrupa’yı Atlantik üzerinden tek bir güvenlik alanında toplar."],
-["nato","2026 itibarıyla NATO’nun üye sayısı kaçtır?","32",["29","27","30"],"Kuzey Makedonya 2020’de, Finlandiya 2023’te, İsveç 2024’te katıldı."],
-["nato","Hangisi AB üyesi olduğu hâlde NATO üyesi değildir?","Avusturya",["Finlandiya","Polonya","Yunanistan"],"NATO dışındaki AB üyeleri: Avusturya, İrlanda, Malta ve GKRY. 27 AB üyesinin 23’ü NATO’dadır."],
-["nato","Türkiye hangi yıldan beri NATO üyesidir?","1952",["1949","1963","1999"],"Türkiye ittifakın güneydoğu kanadıdır; Boğazlar ve Karadeniz’deki konumu stratejik önem taşır."],
-["nato","1973’e kadar geçerli olan “her Topluluk üyesi NATO üyesidir” durumunu hangi ülkenin katılımı sona erdirdi?","İrlanda",["Danimarka","Birleşik Krallık","Yunanistan"],"Tarafsız İrlanda 1973’te Topluluğa katıldı ama NATO’ya girmedi."],
-
-["turkiye","Türkiye AET’ye ilk başvurusunu ne zaman yaptı?","Temmuz 1959",["Haziran 1959","Mart 1957","Nisan 1987"],"Yunanistan Haziran 1959’da başvurmuştu; Türkiye yaklaşık 7 hafta sonra, 31 Temmuz 1959’da başvurdu."],
-["turkiye","Türkiye–AB ilişkilerinin hukuki temelini oluşturan Ankara Antlaşması ne zaman imzalandı?","12 Eylül 1963",["31 Temmuz 1959","1 Ocak 1996","10 Aralık 1999"],"Türkiye’nin kalkınma düzeyi tam üyelik için yetersiz bulununca ortaklık antlaşması önerildi."],
-["turkiye","Ankara Antlaşması hangi üç dönemi öngördü?","Hazırlık, geçiş ve son dönem",["Başvuru, adaylık ve üyelik","Gümrük, pazar ve para","Ekonomik, siyasi ve askerî"],"Antlaşmanın son amacı Türkiye’nin tam üyeliğiydi."],
-["turkiye","Ankara Antlaşması’nı tamamlayan Katma Protokol hangi yıl yürürlüğe girdi?","1973",["1963","1987","1996"],"Katma Protokol 1970’te imzalandı, 1973’te yürürlüğe girdi."],
-["turkiye","Türkiye–AB ilişkileri hangi dönemde donduruldu?","12 Eylül 1980 sonrasında",["1963–1970 arasında","1996–1999 arasında","2001–2004 arasında"],"Yunanistan’ın üyeliğiyle birlikte ilişkiler siyasal bir boyut kazandı. 1983’te sivil yönetimin kurulmasıyla ilişkiler yeniden canlandı."],
-["turkiye","Türkiye tam üyelik başvurusunu hangi yıl yaptı?","1987",["1959","1996","1999"],"14 Nisan 1987’de başvuruldu. Komisyon 1989’da yeterliliği kabul etti ama beklemesini önerdi."],
-["turkiye","Türkiye ile AB arasındaki Gümrük Birliği ne zaman yürürlüğe girdi?","1 Ocak 1996",["1 Temmuz 1968","1 Ocak 1973","3 Ekim 2005"],"Gündem 2000 raporu Gümrük Birliği’nin iyi işlediğini belirtti."],
-["turkiye","1997 Gündem 2000 raporunda Türkiye için ne karar verildi?","Genişleme kapsamına alınmadı",["Aday ülke ilan edildi","Müzakereler başlatıldı","Gümrük Birliği askıya alındı"],"Raporda politik durumun, ekonomik iş birliği ile politik diyaloğun sürdürülmesine olanak vermediği belirtildi."],
-["turkiye","Türkiye hangi zirvede AB’ye aday ülke ilan edildi?","Helsinki Zirvesi (1999)",["Kopenhag Doruğu (1993)","Lüksemburg Zirvesi (1997)","Brüksel Doruğu (2004)"],"10 Aralık 1999’da Türkiye için yeni bir dönem başladı."],
-["turkiye","Türkiye’nin adaylığının hukuki temelini oluşturan belge hangisidir?","Katılım Ortaklığı Belgesi",["Ulusal Program","Gündem 2000","Avrupa Tek Senedi"],"2001 başında AB Konseyince onaylandı; Türkiye 26 Mart 2001’de Ulusal Programını Komisyona sundu."],
-["turkiye","Türkiye ile katılım müzakereleri hangi tarihte başladı?","3 Ekim 2005",["17 Aralık 2004","10 Aralık 1999","30 Temmuz 2005"],"Tarih 17 Aralık 2004 Brüksel Doruğu’nda alındı; müzakereler Kopenhag siyasi ölçütlerine bağlandı."],
-["turkiye","Ankara Antlaşması’nı 2004’te katılan 10 yeni üyeye genişleten belge hangisidir?","Ek Protokol (2005)",["Katma Protokol (1973)","Ulusal Program (2001)","Helsinki Kararları (1999)"],"Kitapta tarih 30 Temmuz 2005 olarak geçer; resmî kayıtlarda imza tarihi 29 Temmuz 2005’tir."],
-["turkiye","Kitaba göre Avrupa ile bütünleşme Türkiye için nasıl bir amaç taşır?","Ekonomik olmaktan çok politik",["Yalnızca ekonomik","Yalnızca askerî","Yalnızca kültürel"],"Batılılaşma çağdaşlaşma ile eş tutulduğu için Türkiye Avrupa Konseyi, OECD ve NATO’ya da girdi."],
-["turkiye","Türkiye’nin AB ile kara sınırı hangi ülkelerledir?","Yunanistan ve Bulgaristan",["Gürcistan ve Ermenistan","Romanya ve Bulgaristan","Yunanistan ve Kuzey Makedonya"],"Türkiye AB’nin güneydoğu sınırında, Avrupa ile Asya arasında köprü konumundadır."],
-["turkiye","1959 ortaklık başvurusu hangi başbakan döneminde yapıldı?","Adnan Menderes",["İsmet İnönü","Süleyman Demirel","Turgut Özal"],"DP hükümeti; Cumhurbaşkanı Celal Bayar."],
-["turkiye","Ankara Antlaşması imzalandığında başbakan kimdi?","İsmet İnönü",["Adnan Menderes","Süleyman Demirel","Bülent Ecevit"],"CHP–YTP–CKMP hükümeti; Cumhurbaşkanı Cemal Gürsel."],
-["turkiye","1987 tam üyelik başvurusu hangi başbakan döneminde yapıldı?","Turgut Özal",["Tansu Çiller","Bülent Ecevit","Mesut Yılmaz"],"ANAP hükümeti; Cumhurbaşkanı Kenan Evren."],
-["turkiye","Gümrük Birliği yürürlüğe girdiğinde başbakan kimdi?","Tansu Çiller",["Turgut Özal","Mesut Yılmaz","Yıldırım Akbulut"],"DYP–CHP hükümeti; Cumhurbaşkanı Süleyman Demirel."],
-["turkiye","Helsinki’de adaylık kararı alındığında başbakan kimdi?","Bülent Ecevit",["Mesut Yılmaz","Abdullah Gül","Recep Tayyip Erdoğan"],"DSP–MHP–ANAP hükümeti; Cumhurbaşkanı Süleyman Demirel."]
-];
-
-/* ============ KRONOLOJİ OLAYLARI ============ */
-const EVENTS = [
-[1849,"Hugo’nun “Avrupa Birleşik Devletleri” hayali"],
-[1949,"NATO kuruldu"],
-[1950,"Schuman Bildirgesi"],
-[1951,"Paris Antlaşması: AKÇT kuruldu"],
-[1957,"Roma Antlaşmaları: AET ve AAET"],
-[1959,"Türkiye’nin AET’ye ilk başvurusu"],
-[1963,"Ankara Antlaşması"],
-[1965,"Avrupa Topluluğu (AT) süreci başladı"],
-[1968,"Kurucu altılı arasında gümrük birliği tamamlandı"],
-[1973,"İlk genişleme: Birleşik Krallık, Danimarka, İrlanda"],
-[1979,"İlk doğrudan Avrupa Parlamentosu seçimleri"],
-[1981,"Yunanistan 10. üye oldu"],
-[1986,"Avrupa Tek Senedi"],
-[1987,"Türkiye’nin tam üyelik başvurusu"],
-[1989,"Berlin Duvarı yıkıldı"],
-[1991,"Sovyetler Birliği dağıldı"],
-[1992,"Maastricht Antlaşması imzalandı"],
-[1993,"Kopenhag Doruğu: üyelik ölçütleri"],
-[1995,"Avusturya, İsveç, Finlandiya katıldı; Schengen uygulaması"],
-[1996,"Türkiye–AB Gümrük Birliği"],
-[1997,"Gündem 2000 raporu"],
-[1999,"Helsinki: Türkiye aday ülke"],
-[2002,"Euro cüzdanlara girdi"],
-[2004,"10 yeni üye: AB 25 üyeye ulaştı"],
-[2005,"Türkiye ile katılım müzakereleri başladı"],
-[2007,"Bulgaristan ve Romanya katıldı"],
-[2009,"Lizbon Antlaşması yürürlüğe girdi"],
-[2013,"Hırvatistan 28. üye oldu"],
-[2020,"Brexit: Birleşik Krallık ayrıldı"],
-[2026,"Bulgaristan euroya geçti"]
-];
-
-/* ============ EŞLEŞTİRME SETLERİ ============ */
-const SETS = [
-{ad:"Kurum → Merkez", sol:"Kurum", sag:"Merkez", ciftler:[
- ["Avrupa Komisyonu","Brüksel"],["Avrupa Parlamentosu (genel kurul)","Strazburg"],["Adalet Divanı","Lüksemburg"],["Avrupa Merkez Bankası","Frankfurt"]]},
-{ad:"Ülke → Katılım yılı", sol:"Ülke", sag:"Katılım", ciftler:[
- ["Danimarka","1973"],["Yunanistan","1981"],["Portekiz","1986"],["Finlandiya","1995"],["Polonya","2004"],["Romanya","2007"],["Hırvatistan","2013"]]},
-{ad:"Antlaşma → Sonucu", sol:"Antlaşma", sag:"Sonucu", ciftler:[
- ["Paris (1951)","AKÇT kuruldu"],["Roma (1957)","AET ve AAET kuruldu"],["Maastricht (1992)","AT, AB’ye dönüştü"],["Lizbon (2007)","Anayasanın yerini aldı"],["Ankara (1963)","Türkiye ile ortaklık"]]},
-{ad:"Kopenhag kriteri → İçeriği", sol:"Kriter", sag:"İçerik", ciftler:[
- ["Siyasi kriter","Hukukun üstünlüğü ve insan hakları"],["Ekonomik kriter","İşleyen piyasa ekonomisi"],["Müktesebat kriteri","AB hukukunu benimseyip uygulamak"]]},
-{ad:"Kavram → Açıklama", sol:"Kavram", sag:"AB’deki karşılığı", ciftler:[
- ["Egemenlik","Yetkinin ortak kurumlara devri"],["Sınır","İç sınırlar geçirgen, dış sınır ortak"],["Bölge","Uyum fonlarıyla desteklenen alanlar"],["Jeopolitik","Genişlemeyle değişen güç dengesi"],["Uluslarüstü yapı","Ne tek devlet ne klasik örgüt"]]},
-{ad:"Gelişme → Başbakan", sol:"Gelişme", sag:"Başbakan", ciftler:[
- ["1959 ortaklık başvurusu","Adnan Menderes"],["1963 Ankara Antlaşması","İsmet İnönü"],["1987 tam üyelik başvurusu","Turgut Özal"],["1996 Gümrük Birliği","Tansu Çiller"],["1999 Helsinki adaylığı","Bülent Ecevit"],["2005 müzakerelerin başlaması","Recep Tayyip Erdoğan"]]},
-{ad:"Ülke → Konumu", sol:"Ülke", sag:"Konumu", ciftler:[
- ["Türkiye","NATO üyesi, AB dışında"],["Avusturya","AB üyesi, NATO dışında"],["Norveç","Schengen’de, AB dışında"],["Polonya","Hem AB hem NATO üyesi"]]}
-];
-
-/* ============ PUAN VE SEVİYE ============ */
-const LEVELS = [[0,"Gözlemci"],[60,"Aday Ülke"],[160,"Müzakereci"],[320,"Üye Devlet"],[520,"Kurucu Üye"]];
-let XP = 0;
-try { XP = parseInt(localStorage.getItem("ab-oyun-xp")||"0",10)||0; } catch(e){}
-function levelOf(x){ let l=LEVELS[0][1]; for(const [m,n] of LEVELS) if(x>=m) l=n; return l; }
-function addXP(n){
-  const before = levelOf(XP);
-  XP += n;
-  try { localStorage.setItem("ab-oyun-xp", XP); } catch(e){}
-  renderXP();
-  const after = levelOf(XP);
-  if(after!==before){ toast("Yeni seviye: "+after+" ⭐"); confetti(); }
-}
-function renderXP(){ document.getElementById("xp").textContent = XP+" puan"; document.getElementById("lvl").textContent = levelOf(XP); }
-
-/* ============ YARDIMCILAR ============ */
-const $app = document.getElementById("app");
-const shuffle = a => { a=[...a]; for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];} return a; };
-const esc = s => String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
-const card = c => ({cat:c[0],q:c[1],a:c[2],w:c[3],d:c[4]});
-const ALL = CARDS.map(card);
-function toast(msg){ const t=document.createElement("div"); t.className="toast"; t.textContent=msg; document.body.appendChild(t); setTimeout(()=>t.remove(),2200); }
-function confetti(){
-  const box=document.createElement("div"); box.className="confetti";
-  for(let i=0;i<28;i++){ const s=document.createElement("span"); s.textContent="★"; s.style.left=Math.random()*100+"vw"; s.style.animationDelay=(Math.random()*.6)+"s"; s.style.fontSize=(14+Math.random()*18)+"px"; box.appendChild(s); }
-  document.body.appendChild(box); setTimeout(()=>box.remove(),2600);
-}
-function backBar(title, extra=""){
-  return `<div class="bar-top"><button class="back" onclick="go('home')">← Ana menü</button><h2 class="title-sm">${title}</h2>${extra}</div>`;
-}
-function catChips(active, handler){
-  const all = `<button class="chip" aria-pressed="${active==='hepsi'}" onclick="${handler}('hepsi')">Tümü (${ALL.length})</button>`;
-  return `<div class="chips" style="margin-bottom:16px">${all}${Object.entries(CATS).map(([k,v])=>{
-    const n=ALL.filter(c=>c.cat===k).length;
-    return `<button class="chip" aria-pressed="${active===k}" onclick="${handler}('${k}')"><span class="dot" style="background:${v.renk}"></span>${v.ad} (${n})</button>`;
-  }).join("")}</div>`;
-}
-let timerId=null;
-function stopTimer(){ if(timerId){ clearInterval(timerId); timerId=null; } }
-function go(screen){
-  stopTimer(); document.onkeydown=null;
-  ({home,flash:()=>flashStart('hepsi'),quiz:()=>quizSetup('hepsi'),chrono:chronoStart,match:matchStart})[screen]();
-  window.scrollTo({top:0,behavior:"smooth"});
-}
-
-/* ============ ANA MENÜ ============ */
-function home(){
-  $app.innerHTML = `<section class="screen">
-    <div class="hero"><div>
-      <h1>Avrupa Birliği Yolculuğu</h1>
-      <p>Bir hayalden 27 üyeli bir birliğe: kuruluşu, genişlemesi, kurumları, siyasi coğrafyası ve Türkiye ile ilişkileri. ${ALL.length} bilgi kartı ve dört oyunla konuyu pekiştir, puan topla, seviye atla.</p>
-    </div></div>
-    <div class="modes">
-      <button class="mode" onclick="go('flash')"><span class="ic" style="background:#E6EDF8">🃏</span><span><h3>Bilgi Kartları</h3><p>Kartı çevir, cevabı gör. Bildiklerini ayır, bilmediklerini tekrar et.</p></span></button>
-      <button class="mode" onclick="go('quiz')"><span class="ic" style="background:#FBF1D6">⏱️</span><span><h3>Bilgi Yarışması</h3><p>10 soru, 20 saniye. Hızlı ve doğru cevap ver, seri yap, bonus kazan.</p></span></button>
-      <button class="mode" onclick="go('chrono')"><span class="ic" style="background:#E2F3EA">📅</span><span><h3>Kronoloji</h3><p>Olayları tarih sırasına koy: Hugo’dan Brexit’e, Ankara’dan Helsinki’ye.</p></span></button>
-      <button class="mode" onclick="go('match')"><span class="ic" style="background:#F8E4E7">🔗</span><span><h3>Eşleştirme</h3><p>Kurumları şehirlerle, ülkeleri katılım yıllarıyla, kavramları anlamlarıyla eşleştir.</p></span></button>
-    </div>
-    <div class="cats-info"><h3>Konular</h3><div class="chips">${Object.values(CATS).map(v=>`<span class="chip static"><span class="dot" style="background:${v.renk}"></span>${v.ic} ${v.ad}</span>`).join("")}</div></div>
-    <p class="meta" style="margin-top:18px;text-align:center">Seviyeler: ${LEVELS.map(l=>l[1]+" ("+l[0]+")").join(" → ")}</p>
-  </section>`;
-}
-
-/* ============ BİLGİ KARTLARI ============ */
-let F = {};
-function flashStart(cat){
-  const deck = shuffle(ALL.filter(c=>cat==='hepsi'||c.cat===cat));
-  F = {cat, deck, total:deck.length, known:0, flipped:false};
-  flashRender();
-}
-function flashRender(){
-  const done = F.total - F.deck.length;
-  const pct = Math.round(F.known/F.total*100);
-  let body;
-  if(!F.deck.length){
-    body = `<div class="panel done"><div class="big">🎉</div><h2>Tüm kartları tamamladın!</h2><p class="meta">${F.total} kartın hepsini “biliyorum” olarak işaretledin.</p><div class="row" style="margin-top:18px"><button class="btn gold" onclick="flashStart('${F.cat}')">Baştan başla</button><button class="btn ghost" onclick="go('quiz')">Yarışmaya geç</button></div></div>`;
-    confetti();
-  } else {
-    const c = F.deck[0], C = CATS[c.cat];
-    body = `
-    <div class="bar-top" style="margin-bottom:6px"><div class="progress" aria-label="İlerleme"><i style="width:${pct}%"></i></div><span class="meta">Bilinen: ${F.known}/${F.total} · Destede: ${F.deck.length}</span></div>
-    <div class="flash-area">
-      <button class="flash ${F.flipped?'flipped':''}" id="fc" onclick="flip()" aria-label="Kartı çevir">
-        <div class="face front" style="border-top-color:${C.renk}">
-          <span><span class="tag" style="background:${C.renk}">${C.ic} ${C.ad}</span></span>
-          <p class="q">${esc(c.q)}</p>
-          <span class="hint">Cevabı görmek için karta dokun · Boşluk tuşu</span>
-        </div>
-        <div class="face back-f">
-          <span><span class="tag" style="background:${C.renk}">${C.ad}</span></span>
-          <p class="a">${esc(c.a)}</p>
-          <p class="d">${esc(c.d)}</p>
-          <span class="hint">Tekrar çevirmek için dokun</span>
-        </div>
-      </button>
-    </div>
-    <div class="row">
-      <button class="btn bad" onclick="flashAgain()">↺ Tekrar et</button>
-      <button class="btn ok" onclick="flashKnow()">✓ Biliyorum</button>
-    </div>
-    <p class="meta" style="text-align:center;margin-top:12px">Klavye: Boşluk = çevir · ← tekrar et · → biliyorum</p>`;
-  }
-  $app.innerHTML = `<section class="screen">${backBar("Bilgi Kartları")}${catChips(F.cat,'flashStart')}${body}</section>`;
-  document.onkeydown = e => {
-    if(!F.deck.length) return;
-    if(e.code==="Space"){ e.preventDefault(); flip(); }
-    else if(e.key==="ArrowRight") flashKnow();
-    else if(e.key==="ArrowLeft") flashAgain();
-  };
-}
-function flip(){ F.flipped=!F.flipped; const el=document.getElementById("fc"); if(el) el.classList.toggle("flipped",F.flipped); }
-function flashKnow(){ F.deck.shift(); F.known++; F.flipped=false; addXP(2); flashRender(); }
-function flashAgain(){ F.deck.push(F.deck.shift()); F.flipped=false; flashRender(); }
-
-/* ============ BİLGİ YARIŞMASI ============ */
-let Q = {};
-const QN = 10, QT = 20;
-function quizSetup(cat){
-  $app.innerHTML = `<section class="screen">${backBar("Bilgi Yarışması")}
-    <div class="panel" style="text-align:center">
-      <div style="font-size:52px">⏱️</div>
-      <h2 style="margin:6px 0 8px">Hazır mısın?</h2>
-      <p class="meta">${QN} soru · Her soru için ${QT} saniye · Doğru cevap 10 puan + hız bonusu · 3 doğru üst üste: seri bonusu</p>
-      <p style="margin:18px 0 8px;font-weight:800">Konu seç:</p>
-      <div style="display:flex;justify-content:center">${catChips(cat,'quizSetup')}</div>
-      <button class="btn gold" style="font-size:19px;padding:14px 34px" onclick="quizStart('${cat}')">Başla</button>
-    </div></section>`;
-}
-function quizStart(cat){
-  const pool = shuffle(ALL.filter(c=>cat==='hepsi'||c.cat===cat)).slice(0,QN);
-  Q = {cat, list:pool, i:0, score:0, right:0, streak:0, best:0, wrong:[]};
-  quizRender();
-}
-function quizRender(){
-  stopTimer();
-  const c = Q.list[Q.i], C = CATS[c.cat];
-  const opts = shuffle([c.a, ...c.w]);
-  Q.opts = opts; Q.left = QT; Q.answered=false;
-  $app.innerHTML = `<section class="screen">${backBar("Bilgi Yarışması", `<span class="meta">Puan: <b>${Q.score}</b> ${Q.streak>=2?`<span class="streak">· 🔥 ${Q.streak} seri</span>`:""}</span>`)}
-    <div class="qcard panel">
-      <div class="bar-top" style="margin-bottom:4px"><span class="tag" style="background:${C.renk}">${C.ic} ${C.ad}</span><span class="meta">Soru ${Q.i+1}/${Q.list.length} · <span id="sec">${QT}</span> sn</span></div>
-      <div class="timer"><i id="tbar"></i></div>
-      <p class="qtext">${esc(c.q)}</p>
-      <div class="opts">${opts.map((o,k)=>`<button class="opt" data-k="${k}" onclick="quizAnswer(${k})"><span class="l">${"ABCD"[k]}</span><span>${esc(o)}</span></button>`).join("")}</div>
-      <div id="fb"></div>
-    </div></section>`;
-  const t0 = Date.now();
-  timerId = setInterval(()=>{
-    const el = (Date.now()-t0)/1000; Q.left = Math.max(0, QT-el);
-    const bar=document.getElementById("tbar"), s=document.getElementById("sec");
-    if(bar) bar.style.width = (Q.left/QT*100)+"%";
-    if(s) s.textContent = Math.ceil(Q.left);
-    if(Q.left<=0){ quizAnswer(-1); }
-  }, 100);
-  document.onkeydown = e => {
-    const n = "abcd".indexOf(e.key.toLowerCase()); const m = "1234".indexOf(e.key);
-    if(!Q.answered && (n>-1||m>-1)) quizAnswer(n>-1?n:m);
-    else if(Q.answered && e.key==="Enter") quizNext();
-  };
-}
-function quizAnswer(k){
-  if(Q.answered) return; Q.answered=true; stopTimer();
-  const c = Q.list[Q.i], ok = k>-1 && Q.opts[k]===c.a;
-  document.querySelectorAll(".opt").forEach(b=>{ b.disabled=true; const o=Q.opts[+b.dataset.k]; if(o===c.a) b.classList.add("right"); else if(+b.dataset.k===k) b.classList.add("wrong"); });
-  let gained=0;
-  if(ok){ Q.right++; Q.streak++; Q.best=Math.max(Q.best,Q.streak); gained = 10 + Math.floor(Q.left/2) + (Q.streak>=3?5:0); Q.score+=gained; }
-  else { Q.streak=0; Q.wrong.push(c); }
-  const last = Q.i===Q.list.length-1;
-  document.getElementById("fb").innerHTML = `<div class="feedback ${ok?'ok':'bad'}"><b>${ok?`Doğru! +${gained} puan${Q.streak>=3?' (seri bonusu dahil)':''}`:(k===-1?"Süre doldu.":"Yanlış.")+` Doğru cevap: ${esc(c.a)}`}</b>${esc(c.d)}</div>
-    <div class="row" style="margin-top:14px"><button class="btn gold" onclick="quizNext()">${last?"Sonuçları gör":"Sonraki soru →"}</button></div>`;
-}
-function quizNext(){
-  if(Q.i < Q.list.length-1){ Q.i++; quizRender(); return; }
-  stopTimer(); document.onkeydown=null;
-  addXP(Q.score);
-  const stars = Q.right>=9?"⭐⭐⭐":Q.right>=6?"⭐⭐":Q.right>=3?"⭐":"";
-  if(Q.right>=8) confetti();
-  $app.innerHTML = `<section class="screen">${backBar("Bilgi Yarışması")}
-    <div class="panel done">
-      <div class="big">${stars||"📚"}</div>
-      <h2>${Q.right>=8?"Harika iş!":Q.right>=5?"İyi gidiyorsun!":"Kartlarla biraz daha çalışalım!"}</h2>
-      <div class="stats"><div class="stat"><b>${Q.score}</b>puan</div><div class="stat"><b>${Q.right}/${Q.list.length}</b>doğru</div><div class="stat"><b>${Q.best}</b>en uzun seri</div></div>
-      ${Q.wrong.length?`<div class="review"><h3 style="font-size:18px;margin-bottom:8px">Tekrar etmen gereken kartlar</h3><ul>${Q.wrong.map(c=>`<li><b>${esc(c.q)}</b><br>${esc(c.a)}</li>`).join("")}</ul></div>`:""}
-      <div class="row" style="margin-top:18px"><button class="btn gold" onclick="quizStart('${Q.cat}')">Yeniden oyna</button><button class="btn ghost" onclick="quizSetup('${Q.cat}')">Konu değiştir</button></div>
-    </div></section>`;
-}
-
-/* ============ KRONOLOJİ ============ */
-let K = {};
-function chronoStart(){
-  const n = 5; let pick;
-  do { pick = shuffle(EVENTS).slice(0,n); } while(new Set(pick.map(e=>e[0])).size<n);
-  K = {set:pick, order:[], round:(K.round||0)+1, checked:false};
-  chronoRender();
-}
-function chronoRender(){
-  const correct = [...K.set].sort((a,b)=>a[0]-b[0]);
-  const pool = K.set.filter(e=>!K.order.includes(e));
-  const slots = K.set.map((_,i)=>{
-    const e = K.order[i];
-    let cls = "slot"+(e?" filled":"");
-    if(K.checked) cls += e && e[0]===correct[i][0] ? " right" : " wrong";
-    const inner = e ? `<button onclick="chronoRemove(${i})" ${K.checked?"disabled":""}>${esc(e[1])}</button>${K.checked?`<span class="yr">${e[0]}</span>`:""}` : `<span class="meta">${i===0?"En eski olayı seç":"Sıradaki olayı seç"}</span>`;
-    return `<div class="${cls}"><span class="n">${i+1}</span>${inner}</div>`;
-  }).join("");
-  let result = "";
-  if(K.checked){
-    const ok = K.order.filter((e,i)=>e[0]===correct[i][0]).length;
-    result = `<div class="feedback ${ok===K.set.length?'ok':'bad'}"><b>${ok}/${K.set.length} doğru sıra${ok===K.set.length?" · Mükemmel! 🎉":""}</b>Doğru sıra: ${correct.map(e=>`${e[0]} – ${esc(e[1])}`).join(" → ")}</div>
-      <div class="row" style="margin-top:14px"><button class="btn gold" onclick="chronoStart()">Yeni tur →</button></div>`;
-  }
-  $app.innerHTML = `<section class="screen">${backBar("Kronoloji", `<span class="meta">Tur ${K.round}</span>`)}
-    <div class="panel">
-      <p style="margin:0 0 6px;font-weight:700">Olaylara en eskiden en yeniye doğru dokun. Yanlış yerleştirdiğin olayı geri almak için üzerine dokun.</p>
-      <div class="slots">${slots}</div>
-      ${K.checked?"":`<div class="pool">${pool.map(e=>`<button class="ev" onclick="chronoPick(${EVENTS.indexOf(e)})">${esc(e[1])}</button>`).join("")}</div>
-      <div class="row"><button class="btn" ${K.order.length<K.set.length?"disabled":""} onclick="chronoCheck()">Kontrol et</button></div>`}
-      ${result}
-    </div></section>`;
-}
-function chronoPick(idx){ K.order.push(EVENTS[idx]); chronoRender(); }
-function chronoRemove(i){ K.order.splice(i,1); chronoRender(); }
-function chronoCheck(){
-  const correct=[...K.set].sort((a,b)=>a[0]-b[0]);
-  const ok = K.order.filter((e,i)=>e[0]===correct[i][0]).length;
-  K.checked=true; addXP(ok*3 + (ok===K.set.length?10:0));
-  if(ok===K.set.length) confetti();
-  chronoRender();
-}
-
-/* ============ EŞLEŞTİRME ============ */
-let M = {};
-function matchStart(setIndex){
-  const si = (typeof setIndex==="number") ? setIndex : Math.floor(Math.random()*SETS.length);
-  const S = SETS[si];
-  const pairs = shuffle(S.ciftler).slice(0,5);
-  M = {si, S, pairs, left:shuffle(pairs.map((p,i)=>i)), right:shuffle(pairs.map((p,i)=>i)), sel:null, done:new Set(), miss:0, t0:Date.now()};
-  matchRender();
-}
-function matchRender(){
-  const chips = `<div class="chips" style="margin-bottom:16px">${SETS.map((s,i)=>`<button class="chip" aria-pressed="${i===M.si}" onclick="matchStart(${i})">${s.ad}</button>`).join("")}</div>`;
-  const L = M.left.map(i=>`<button class="mi ${M.done.has(i)?'paired':''} ${M.sel===i?'sel':''}" ${M.done.has(i)?"disabled":""} onclick="matchLeft(${i})">${esc(M.pairs[i][0])}</button>`).join("");
-  const R = M.right.map(i=>`<button class="mi ${M.done.has(i)?'paired':''}" id="r${i}" ${M.done.has(i)?"disabled":""} onclick="matchRight(${i})">${esc(M.pairs[i][1])}</button>`).join("");
-  let end="";
-  if(M.done.size===M.pairs.length){
-    const sec = Math.round((Date.now()-M.t0)/1000);
-    end = `<div class="feedback ok" style="margin-top:16px"><b>Tamamlandı! ${sec} saniye · ${M.miss} hata</b>${M.miss===0?"Hatasız eşleştirme: +10 bonus puan!":"Hatasız eşleştirme için bir tur daha dene."}</div>
-      <div class="row" style="margin-top:14px"><button class="btn gold" onclick="matchStart()">Rastgele yeni set →</button><button class="btn ghost" onclick="matchStart(${M.si})">Bu seti tekrar oyna</button></div>`;
-  }
-  $app.innerHTML = `<section class="screen">${backBar("Eşleştirme", `<span class="meta">Hata: ${M.miss}</span>`)}${chips}
-    <div class="panel">
-      <p style="margin:0 0 14px;font-weight:700">Soldan bir öğe seç, sonra sağdaki karşılığına dokun.</p>
-      <div class="match"><div class="col"><h3>${M.S.sol}</h3>${L}</div><div class="col"><h3>${M.S.sag}</h3>${R}</div></div>
-      ${end}
-    </div></section>`;
-}
-function matchLeft(i){ M.sel = (M.sel===i)?null:i; matchRender(); }
-function matchRight(i){
-  if(M.sel===null){ toast("Önce soldan bir öğe seç"); return; }
-  if(M.sel===i){
-    M.done.add(i); M.sel=null; addXP(3);
-    if(M.done.size===M.pairs.length){ if(M.miss===0) addXP(10); confetti(); }
-    matchRender();
-  } else {
-    M.miss++; const el=document.getElementById("r"+i);
-    el.classList.add("shake"); setTimeout(()=>{ M.sel=null; matchRender(); }, 380);
-  }
-}
-
-/* ============ BAŞLAT ============ */
-renderXP(); home();
-</script>
-</body>
-</html>
+<main class="wrap">
+<section id="hakkimda">
+<h2>Hakkımda</h2>
+<p class="lead">Anadolu Üniversitesi'nde Sosyal Bilgiler Eğitimi alanında doktora öğrencisiyim. Bu sayfada doktora sürecimde sosyal bilgiler ve coğrafya dersleri için hazırladığım etkinlikleri ve eğitsel oyunları paylaşıyorum. Materyallerin tümü ücretsizdir; derslerinizde dilediğiniz gibi kullanabilirsiniz.</p>
+</section>
+<section id="ogrenim">
+<h2>Öğrenim</h2>
+<div class="grid">
+<div class="card"><h3>Doktora</h3><p>Anadolu Üniversitesi, Lisansüstü Eğitim Enstitüsü<br>Türkçe ve Sosyal Bilimler Eğitimi Anabilim Dalı, Sosyal Bilgiler Eğitimi Bilim Dalı<br>Devam ediyor</p></div>
+<!-- Yüksek lisans ve lisans bilgilerini eklemek için yukarıdaki kartı kopyalayıp başlığı ve metni değiştirin -->
+</div>
+</section>
+<section id="materyaller">
+<h2>Etkinlikler ve oyunlar</h2>
+<p class="lead" style="margin-bottom:18px">Sosyal bilgiler ve coğrafya derslerinde kullanılabilecek etkileşimli etkinlikler ve oyunlar. Tümü tarayıcıda, telefonda ve akıllı tahtada çalışır.</p>
+<div class="grid">
+<a class="card game" href="https://byldz-65.github.io/scografya-bulmaca/">
+<svg viewBox="0 0 60 60" aria-hidden="true"><rect width="60" height="60" rx="10" fill="#0e3a5b"/><g fill="#fff"><rect x="8" y="22" width="9" height="9"/><rect x="18" y="22" width="9" height="9"/><rect x="28" y="22" width="9" height="9"/><rect x="38" y="22" width="9" height="9"/><rect x="28" y="12" width="9" height="9"/><rect x="28" y="32" width="9" height="9"/><rect x="28" y="42" width="9" height="9"/></g><rect x="18" y="22" width="9" height="9" fill="#ff6b4a"/></svg>
+<div><h3>Siyasi Coğrafya Kuramları Bulmacası</h3><p>Mackinder'den Wallerstein'a jeopolitik kuramcılar ve kavramlar üzerine 22 sözcüklük etkileşimli kelime bulmacası.</p><span class="btn">Bulmacayı aç</span></div>
+</a>
+<a class="card game" href="https://byldz-65.github.io/ab-oyunu.html">
+<svg viewBox="0 0 60 60" aria-hidden="true"><rect width="60" height="60" rx="10" fill="#0e3a5b"/><g fill="#ffcc4a"><circle cx="30" cy="12" r="3"/><circle cx="39" cy="14.4" r="3"/><circle cx="45.6" cy="21" r="3"/><circle cx="48" cy="30" r="3"/><circle cx="45.6" cy="39" r="3"/><circle cx="39" cy="45.6" r="3"/><circle cx="30" cy="48" r="3"/><circle cx="21" cy="45.6" r="3"/><circle cx="14.4" cy="39" r="3"/><circle cx="12" cy="30" r="3"/><circle cx="14.4" cy="21" r="3"/><circle cx="21" cy="14.4" r="3"/></g><circle cx="30" cy="30" r="6" fill="#ff6b4a"/></svg>
+<div><h3>Avrupa Birliği Yolculuğu</h3><p>AB'nin kuruluşu, genişlemesi, kurumları, siyasi coğrafyası ve Türkiye–AB ilişkileri üzerine 85 bilgi kartı; yarışma, kronoloji ve eşleştirme oyunları.</p><span class="btn">Oyunu aç</span></div>
+</a>
+</div>
+</section>
+<section id="iletisim" style="border-bottom:0">
+<h2>İletişim</h2>
+<p class="lead">Anadolu Üniversitesi, Eğitim Fakültesi, Eskişehir</p>
+<!-- E-posta eklemek için bir sonraki satırın başındaki ve sonundaki yorum işaretlerini silip adresinizi yazın -->
+<!-- <p>E-posta: <a href="mailto:adiniz@anadolu.edu.tr">adiniz@anadolu.edu.tr</a></p> -->
+<p><a href="https://github.com/byldz-65">GitHub: byldz-65</a></p>
+</section>
+</main>
+<footer>© 2026 Betul Yıldız</footer>
+</body></html>
